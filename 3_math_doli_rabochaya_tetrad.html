@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Секреты целого — интерактивная рабочая тетрадь</title>
+<meta name="lesson-title" content="Секреты целого">
+<meta name="lesson-subject" content="Математика">
+<meta name="lesson-grade" content="3">
+<meta name="lesson-type" content="Интерактивная рабочая тетрадь">
+<meta name="lesson-description" content="Доли числа, построение чертежей, две составные задачи на нахождение остатка. Самопроверка и индивидуальный отчёт с чертежами.">
+<meta name="lesson-tags" content="доли; нахождение доли числа; задачи с долями; чертежи; 3 класс">
+<style>
+  :root{
+    --bg:#fbf7f0;
+    --card:#fffdf9;
+    --ink:#2f3a45;
+    --muted:#6f7a83;
+    --accent:#c97958;
+    --accent-2:#245b60;
+    --sage:#dce5d8;
+    --sand:#efe3d5;
+    --ok:#2e8b57;
+    --warn:#d2691e;
+    --bad:#b44747;
+    --shadow:0 10px 28px rgba(50,50,50,.10);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,.75), transparent 35%),
+      linear-gradient(180deg,#f7f2ea 0%, #fbf7f0 100%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:20px}
+  .hero{
+    background:linear-gradient(135deg,#fff8f2, #ffffff 55%, #f6fbfb);
+    border-radius:28px;
+    padding:24px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(0,0,0,.05);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero:before, .hero:after{
+    content:"";position:absolute;border-radius:50%;opacity:.18;pointer-events:none;
+  }
+  .hero:before{width:200px;height:200px;right:-60px;top:-60px;background:var(--sage)}
+  .hero:after{width:180px;height:180px;left:-50px;bottom:-70px;background:#ffd9c7}
+  .eyebrow{color:var(--accent-2);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+  h1{margin:0 0 10px;font-size:34px;line-height:1.12}
+  .lead{max-width:760px;color:var(--muted);font-size:17px;line-height:1.45;margin:0 0 16px}
+  .hero-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+  .hero-box{background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:14px}
+  .inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .name-row input{
+    min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid #d9d9d9;font-size:16px;background:#fff;
+  }
+  button,.btn{
+    cursor:pointer;border:none;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;
+    background:var(--accent-2);color:#fff;box-shadow:0 4px 12px rgba(36,91,96,.18);
+  }
+  button.secondary,.btn.secondary{background:#fff;color:var(--accent-2);border:1px solid rgba(36,91,96,.18);box-shadow:none}
+  button.ghost{background:transparent;color:var(--accent-2);border:1px dashed rgba(36,91,96,.35);box-shadow:none}
+  button.small{padding:8px 12px;font-size:14px;border-radius:10px}
+  .topbar{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+  .chip{
+    background:var(--card);border-radius:18px;padding:12px;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);min-height:86px
+  }
+  .chip .k{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+  .chip .v{font-size:22px;font-weight:800;margin-top:5px}
+  .chip .s{font-size:13px;color:var(--muted);margin-top:5px}
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:18px}
+  .sidebar,.panel{
+    background:var(--card);border-radius:24px;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);
+  }
+  .sidebar{padding:16px;position:sticky;top:16px;height:max-content}
+  .panel{padding:18px}
+  .navbtn{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.06);padding:14px 14px;border-radius:14px;margin-bottom:10px;box-shadow:none}
+  .navbtn.active{background:linear-gradient(135deg,#fff2eb,#fff);border-color:#efc0ae;outline:2px solid rgba(201,121,88,.15)}
+  .navbtn .sub{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:4px}
+  .section{display:none}
+  .section.active{display:block}
+  .section-title{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
+  .badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;font-size:13px;background:var(--sage);color:#355; font-weight:700}
+  .intro{color:var(--muted);line-height:1.5;margin-bottom:18px}
+  .task{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:16px;margin-bottom:16px}
+  .task h3{margin:0 0 10px;font-size:19px}
+  .task p{margin:8px 0;line-height:1.45}
+  .task .help{font-size:14px;color:var(--muted)}
+  .answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  input.answer, select.answer{
+    padding:12px 14px;border:1px solid #d7d7d7;border-radius:12px;min-width:100px;font-size:16px;background:#fff;
+  }
+  .feedback{margin-top:10px;font-weight:700;min-height:22px}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  .fraction-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .fraction-card{border:1px solid rgba(0,0,0,.07);border-radius:18px;padding:12px;background:#fff}
+  .fraction-card strong{display:block;margin-bottom:8px}
+  .bar{display:flex;height:46px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+  .seg{flex:1;border-right:2px solid #fff;background:#f6d3c4;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8f4f3a}
+  .seg:last-child{border-right:none}
+  .seg.on{background:#c97958;color:#fff}
+  .unequal .seg:nth-child(1){flex:2}
+  .unequal .seg:nth-child(2){flex:1}
+  .unequal .seg:nth-child(3){flex:3}
+  .mathbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .mathcard{padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.06);text-align:center;font-size:22px;font-weight:800}
+  .mathcard small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:8px}
+  .notebook{
+    border:2px dashed #d8c7b7;border-radius:18px;padding:16px;background:linear-gradient(180deg,#fffefa,#fff);
+  }
+  .steps{margin:10px 0 0 18px;color:var(--muted);line-height:1.5}
+  .report{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .result-list{margin:0;padding-left:18px;line-height:1.6}
+  .footer-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .teacher-note{background:#f7faf9;border-left:4px solid var(--accent-2);padding:12px 14px;border-radius:12px;color:#496368;font-size:14px}
+  .hidden{display:none!important}
+  .big-number{font-size:42px;font-weight:800;color:var(--accent-2);line-height:1}
+  .checkline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .hint{font-size:14px;color:#7a695d;background:#fff8f2;padding:10px 12px;border-radius:12px;border:1px solid #f0d8ca}
+  @media(max-width:980px){
+    .hero-grid,.layout,.report{grid-template-columns:1fr}
+    .topbar,.fraction-board,.mathbox{grid-template-columns:1fr 1fr}
+    .sidebar{position:static}
+  }
+  @media(max-width:680px){
+    .topbar,.fraction-board,.mathbox{grid-template-columns:1fr}
+    h1{font-size:28px}
+  }
+
+.draw-host{margin:14px 0}.draw-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0;align-items:center}.draw-toolbar button{padding:9px 11px;font-size:14px;border:1px solid #d5dfdc;background:#f8fbfa;color:#245b60;box-shadow:none}.draw-toolbar button.selected{background:#245b60;color:white;border-color:#245b60}.draw-toolbar button:disabled{opacity:.45;cursor:default}.draw-toolbar label{font-size:14px;font-weight:600}.draw-toolbar select{border:1px solid #ccd9d7;border-radius:8px;padding:8px;background:#fff}.drawing-area{position:relative;background:#fff;border:1px solid #b6c8c9;border-radius:12px;overflow:hidden}.drawing-area canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background-image:linear-gradient(to right,#dbe6eb 1px,transparent 1px),linear-gradient(to bottom,#dbe6eb 1px,transparent 1px);background-size:6.25% 16.6666667%}.drawing-area.scale canvas{background:none}.draw-caption{font-size:13px;color:#65777d;margin:6px 0}.solution{display:block;resize:vertical;width:100%;font:inherit;border:1px solid #d7d7d7;border-radius:12px;padding:12px;margin:6px 0 12px}.solution-label{font-weight:700;font-size:15px}.storage-warning{font-size:13px;color:#9e4f32;margin-top:8px}input.answer{max-width:180px}.seg{flex:1 1 0;min-width:0}.unequal .seg:nth-child(1){flex:2 1 0}.unequal .seg:nth-child(2){flex:1 1 0}.unequal .seg:nth-child(3){flex:3 1 0}
+
+.library-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}.library-tools a{font-size:14px;color:var(--accent-2);font-weight:700;text-decoration:none;padding:9px 10px}.library-tools button{font-size:14px;padding:9px 12px}.library-status{font-size:13px;color:var(--accent-2);min-height:18px}.privacy-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="library-tools" aria-label="Управление материалом">
+<button class="secondary" id="libraryFull" type="button">На весь экран</button>
+<button class="secondary" id="libraryCopy" type="button">Копировать ссылку</button>
+<a href="https://merivcode.github.io/online-uroki/">Вернуться в библиотеку</a>
+<a href="https://vk.ru/im/channels/-230733014" target="_blank" rel="noopener noreferrer">Перейти в канал</a>
+<span class="library-status" id="libraryStatus" role="status" aria-live="polite"></span>
+</nav>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Интерактивная рабочая тетрадь · 3 класс</div>
+        <h1>Секреты целого</h1>
+        <p class="lead">Сегодня мы вспоминаем, что такое доля, находим долю числа, строим чертёж и решаем задачи с долями. Работай по шагам, отмечай свои результаты и выполняй чертежи прямо на страницах электронной тетради.</p>
+        <div class="inline name-row">
+          <input id="studentName" type="text" placeholder="Имя или псевдоним" maxlength="40" />
+          <button id="saveNameBtn">Сохранить имя</button>
+          <button class="secondary" id="resetAllBtn">Начать заново</button>
+        </div>
+        <p class="privacy-note">Укажи имя или псевдоним без фамилии. Результаты сохраняются в этом браузере; отчёт отправляется педагогу вручную.</p>
+      </div>
+      <div class="hero-box">
+        <div class="badge">Как работать</div>
+        <ol class="steps">
+          <li>Открой первый раздел и выполняй задания по порядку.</li>
+          <li>Введи ответы в поля и проверь их.</li>
+          <li>Для чертежа используй карандаш, отрезок и цветной маркер.</li>
+          <li>После проверки переходи к следующему разделу.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="topbar">
+    <div class="chip"><div class="k">Ученик</div><div class="v" id="chipName">—</div><div class="s">Твои личные результаты</div></div>
+    <div class="chip"><div class="k">Вспоминаю</div><div class="v" id="score-remember">0/2</div><div class="s" id="tries-remember">Попыток: 0</div></div>
+    <div class="chip"><div class="k">Вычисляю</div><div class="v" id="score-calc">0/3</div><div class="s" id="tries-calc">Попыток: 0</div></div>
+    <div class="chip"><div class="k">Черчу</div><div class="v" id="score-draw">0/1</div><div class="s" id="tries-draw">Попыток: 0</div></div>
+    <div class="chip"><div class="k">Задачи</div><div class="v" id="score-problem">0/2</div><div class="s" id="tries-problem">Попыток: 0</div></div>
+  </section>
+
+  <section class="layout">
+    <aside class="sidebar">
+      <button class="navbtn active" data-target="remember">1. Вспоминаю<span class="sub">Что такое доля</span></button>
+      <button class="navbtn" data-target="calc">2. Вычисляю<span class="sub">Нахожу долю числа</span></button>
+      <button class="navbtn" data-target="draw">3. Черчу<span class="sub">Работаю с отрезком</span></button>
+      <button class="navbtn" data-target="problem">4. Решаю задачи<span class="sub">Задачи на нахождение остатка</span></button>
+      <button class="navbtn" data-target="results">5. Мои достижения<span class="sub">Итог и отчёт</span></button>
+    </aside>
+
+    <main class="panel">
+      <section class="section active" id="remember">
+        <div class="section-title">
+          <div>
+            <div class="badge">Раздел 1</div>
+            <h2>Вспоминаю, что такое доля</h2>
+          </div>
+          <div class="big-number">1</div>
+        </div>
+        <p class="intro">Внимательно рассмотри рисунки и вспомни, что такое доля.</p>
+
+        <div class="task">
+          <h3>Задание 1. Какая картинка показывает <strong>одну четвёртую</strong>?</h3>
+          <p class="help">Выбери подходящий рисунок.</p>
+          <div class="fraction-board">
+            <div class="fraction-card"><strong>А</strong><div class="bar"><div class="seg on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
+            <div class="fraction-card"><strong>Б</strong><div class="bar unequal"><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div></div>
+            <div class="fraction-card"><strong>В</strong><div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div></div>
+          </div>
+          <div class="answer-row">
+            <select class="answer" id="r1"><option value="">Выбери букву</option><option>А</option><option>Б</option><option>В</option></select>
+            <button class="small" onclick="checkAnswer('r1','А','remember',1,'fb-r1')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-r1"></div>
+        </div>
+
+        <div class="task">
+          <h3>Задание 2. Закончи правило</h3>
+          <p>Доля — это одна из <em>каких</em> частей целого?</p>
+          <div class="answer-row">
+            <select class="answer" id="r2"><option value="">Выбери ответ</option><option>разных</option><option>равных</option><option>больших</option></select>
+            <button class="small" onclick="checkAnswer('r2','равных','remember',1,'fb-r2')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-r2"></div>
+        </div>
+      </section>
+
+      <section class="section" id="calc">
+        <div class="section-title">
+          <div>
+            <div class="badge">Раздел 2</div>
+            <h2>Вычисляю</h2>
+          </div>
+          <div class="big-number">2</div>
+        </div>
+        <p class="intro">Найди каждую долю самостоятельно.</p>
+
+        <div class="task">
+          <h3>Задание 1</h3>
+          <p>Найди третью часть числа 21.</p>
+          <div class="answer-row">
+            <input class="answer" id="c1" type="number" placeholder="Ответ" />
+            <button class="small" onclick="checkNumber('c1',7,'calc',1,'fb-c1')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-c1"></div>
+        </div>
+        <div class="task">
+          <h3>Задание 2</h3>
+          <p>Найди пятую часть числа 40.</p>
+          <div class="answer-row">
+            <input class="answer" id="c2" type="number" placeholder="Ответ" />
+            <button class="small" onclick="checkNumber('c2',8,'calc',1,'fb-c2')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-c2"></div>
+        </div>
+        <div class="task">
+          <h3>Задание 3</h3>
+          <p>Найди шестую часть числа 42.</p>
+          <div class="answer-row">
+            <input class="answer" id="c3" type="number" placeholder="Ответ" />
+            <button class="small" onclick="checkNumber('c3',7,'calc',1,'fb-c3')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-c3"></div>
+        </div>
+      </section>
+
+      <section class="section" id="draw">
+        <div class="section-title">
+          <div>
+            <div class="badge">Раздел 3</div>
+            <h2>Черчу</h2>
+          </div>
+          <div class="big-number">3</div>
+        </div>
+        <p class="intro">Построй чертёж прямо на клетчатом поле. Одна клетка условно обозначает 1 см.</p>
+        <div class="task">
+          <h3>Задание. Построй отрезок</h3>
+          <div class="notebook">
+            <p><strong>Начерти отрезок длиной 10 см.</strong> Найди и выдели его <strong>пятую часть</strong>.</p>
+          </div>
+          <div class="draw-host" data-draw="main" data-scale="true"></div>
+          <div class="answer-row">
+            <label for="d1">Длина выделенной части (см):</label>
+            <input class="answer" id="d1" type="number" min="0" step="1" placeholder="Ответ" />
+            <button class="small" onclick="checkNumber('d1',2,'draw',1,'fb-d1')">Проверить</button>
+          </div>
+          <p class="help">Чертёж попадёт в отчёт для учителя. Программа проверяет числовой ответ, а не точность построения.</p>
+          <div class="feedback" id="fb-d1"></div>
+        </div>
+      </section>
+
+      <section class="section" id="problem">
+        <div class="section-title">
+          <div>
+            <div class="badge">Раздел 4</div>
+            <h2>Решаю задачи</h2>
+          </div>
+          <div class="big-number">4</div>
+        </div>
+        <p class="intro">Сделай схематический чертёж на поле, запиши решение по действиям и проверь ответ. На схемах к задачам длина отрезка условная.</p>
+
+        <div class="task">
+          <h3>Задача 1</h3>
+          <p>В мастерской изготовили 48 открыток. Шестую часть всех открыток отправили на новогоднюю ярмарку. Сколько открыток осталось в мастерской?</p>
+          <div class="draw-host" data-draw="task1"></div>
+          <label class="solution-label" for="sol1">Решение по действиям</label>
+          <textarea id="sol1" class="solution" rows="3" placeholder="Запиши решение..."></textarea>
+          <div class="answer-row">
+            <input class="answer" id="p1" type="number" placeholder="Ответ" />
+            <button class="small" onclick="checkNumber('p1',40,'problem',1,'fb-p1')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-p1"></div>
+        </div>
+
+        <div class="task">
+          <h3>Задача 2</h3>
+          <p>В коробке было 45 конфет. Пятую часть всех конфет положили в подарок. Сколько конфет осталось в коробке?</p>
+          <div class="draw-host" data-draw="task2"></div>
+          <label class="solution-label" for="sol2">Решение по действиям</label>
+          <textarea id="sol2" class="solution" rows="3" placeholder="Запиши решение..."></textarea>
+          <div class="answer-row">
+            <input class="answer" id="p2" type="number" placeholder="Ответ" />
+            <button class="small" onclick="checkNumber('p2',36,'problem',1,'fb-p2')">Проверить</button>
+          </div>
+          <div class="feedback" id="fb-p2"></div>
+
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="section-title">
+          <div>
+            <div class="badge">Раздел 5</div>
+            <h2>Мои достижения</h2>
+          </div>
+          <div class="big-number">5</div>
+        </div>
+        <p class="intro">Посмотри на свои результаты. Если нужно, вернись и исправь задания. Когда всё будет готово, можно сохранить итоговый отчёт.</p>
+        <div class="report">
+          <div class="task">
+            <h3>Итог по разделам</h3>
+            <ul class="result-list">
+              <li>Вспоминаю: <span id="final-remember">0/2</span></li>
+              <li>Вычисляю: <span id="final-calc">0/3</span></li>
+              <li>Черчу: <span id="final-draw">0/1</span></li>
+              <li>Задачи: <span id="final-problem">0/2</span></li>
+            </ul>
+            <p><strong>Общий результат:</strong> <span id="grandScore">0/8</span></p>
+          </div>
+          <div class="task">
+            <h3>Моя самооценка</h3>
+            <p>Выбери, как ты оцениваешь свою работу сегодня.</p>
+            <div class="answer-row">
+              <select class="answer" id="selfMark">
+                <option value="">Выбери</option>
+                <option>Я всё понял(а).</option>
+                <option>Мне было немного трудно, но я справился(ась).</option>
+                <option>Мне нужна ещё тренировка.</option>
+              </select>
+            </div>
+            <div class="footer-tools">
+              <button onclick="downloadReport()">Сохранить отчёт</button>
+              <button class="secondary" onclick="window.print()">Распечатать страницу</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+</div>
+
+<script>
+const storageKey='doli_workbook_v2';
+const maxScores={remember:2,calc:3,draw:1,problem:2};
+const items={r1:['remember','А'],r2:['remember','равных'],c1:['calc',7],c2:['calc',8],c3:['calc',7],d1:['draw',2],p1:['problem',40],p2:['problem',36]};
+const blank=()=>({studentName:'',selfMark:'',answers:{},attempts:{},solved:{},drawings:{},solutions:{},active:'remember'});
+let state=blank();
+const $=id=>document.getElementById(id);
+try {const saved=localStorage.getItem(storageKey);if(saved)state={...blank(),...JSON.parse(saved)};}catch(e){}
+function saveState(){
+ state.studentName=$('studentName').value.trim();state.selfMark=$('selfMark').value;
+ for(const id in items)state.answers[id]=$(id).value;
+ for(const id of ['sol1','sol2'])state.solutions[id]=$(id).value;
+ try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){if(!$('storeWarning')){let p=document.createElement('p');p.id='storeWarning';p.className='storage-warning';p.textContent='Браузер не разрешил сохранить работу. Сохрани итоговый отчёт перед закрытием.';$('studentName').parentElement.after(p);}}
+ refreshHeader();
+}
+function refreshHeader(){
+ $('chipName').textContent=state.studentName||'—';let total=0;
+ for(const sec in maxScores){const ids=Object.keys(items).filter(id=>items[id][0]===sec);const n=ids.filter(id=>state.solved[id]).length;const tries=ids.reduce((a,id)=>a+(state.attempts[id]||0),0);total+=n;$('score-'+sec).textContent=n+'/'+maxScores[sec];$('tries-'+sec).textContent='Попыток: '+tries;$('final-'+sec).textContent=n+'/'+maxScores[sec];}
+ $('grandScore').textContent=total+'/8';
+}
+function setFeedback(id,text,type){const el=$(id);el.textContent=text;el.className='feedback '+(type||'');}
+function checkAnswer(id,right,section,points,feedbackId){
+ if(state.solved[id])return;
+ const raw=$(id).value.trim();if(!raw){setFeedback(feedbackId,'Сначала укажи ответ.','warn');return;}
+ if(id==='d1'&&!hasDrawing('main')){setFeedback(feedbackId,'Сначала построй чертёж на поле.','warn');return;}
+ state.attempts[id]=(state.attempts[id]||0)+1;
+ if(typeof right==='number'?Number(raw)===right:raw===right){state.solved[id]=true;$(id).disabled=true;setFeedback(feedbackId,state.attempts[id]===1?'Верно с первой попытки!':'Верно после исправления!','ok');}else{setFeedback(feedbackId,'Пока неверно. Проверь ещё раз.','bad');}
+ saveState();
+}
+function checkNumber(...args){checkAnswer(...args);}
+const pads={};
+const W=640,H=240,G=40;
+function hasDrawing(key){return (state.drawings[key]||[]).some(a=>a.tool!=='erase'&&a.points.length>1);}
+function initPad(host){
+ const key=host.dataset.draw,scale=host.dataset.scale==='true';
+ host.innerHTML=`<div class="draw-toolbar" role="group" aria-label="Инструменты чертежа"><button type="button" data-tool="pen" class="selected">Карандаш</button><button type="button" data-tool="line">Отрезок</button><button type="button" data-tool="mark">Маркер</button><button type="button" data-tool="erase">Ластик</button><label>Цвет <select aria-label="Цвет"><option value="#245b60">Синий</option><option value="#c24d42">Красный</option><option value="#288252">Зелёный</option><option value="#28323a">Чёрный</option></select></label><button type="button" data-action="undo">Отменить</button><button type="button" data-action="clear">Очистить</button></div><div class="drawing-area ${scale?'scale':''}"><canvas width="640" height="240" aria-label="Поле для чертежа"></canvas></div><p class="draw-caption">${scale?'Шкала сверху — условная линейка. Одна клетка = 1 см. Инструмент «Отрезок» привязывается к клеткам.':'Нарисуй схему и подписи карандашом. Для прямой линии выбери «Отрезок».'} Маркером выдели нужную долю.</p>`;
+ const cv=host.querySelector('canvas'),ctx=cv.getContext('2d');let tool='pen',current=null,activePointer=null;
+ const history=()=>state.drawings[key]||(state.drawings[key]=[]);
+ function grid(c){c.save();c.fillStyle='#fff';c.fillRect(0,0,W,H);c.strokeStyle='#dbe6eb';c.lineWidth=1;for(let x=0;x<=W;x+=G){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke();}for(let y=0;y<=H;y+=G){c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke();}if(scale){c.fillStyle='#f1f6f7';c.fillRect(0,0,W,30);c.strokeStyle='#91a5a9';c.fillStyle='#36535b';c.font='12px Arial';c.textAlign='center';for(let x=G;x<W;x+=G){c.fillText(String(x/G-1),x,13);c.beginPath();c.moveTo(x,18);c.lineTo(x,30);c.stroke();}}c.restore();}
+ function paint(c,a){if(!a.points.length)return;c.save();c.lineCap='round';c.lineJoin='round';c.globalCompositeOperation=a.tool==='erase'?'destination-out':'source-over';c.strokeStyle=a.color;c.globalAlpha=a.tool==='mark'?.38:1;c.lineWidth=a.tool==='mark'?13:a.tool==='erase'?24:2.6;c.beginPath();c.moveTo(...a.points[0]);if(a.points.length===1)c.lineTo(a.points[0][0]+.1,a.points[0][1]+.1);else for(const pt of a.points.slice(1))c.lineTo(...pt);c.stroke();c.restore();}
+ const ink=document.createElement('canvas');ink.width=W;ink.height=H;const ic=ink.getContext('2d');
+ function render(){ic.clearRect(0,0,W,H);for(const a of history())paint(ic,a);if(current)paint(ic,current);ctx.clearRect(0,0,W,H);grid(ctx);ctx.drawImage(ink,0,0);host.querySelector('[data-action=undo]').disabled=!history().length;}
+ function coord(e,t){let r=cv.getBoundingClientRect();let x=Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width)),y=Math.max(scale?32:0,Math.min(H,(e.clientY-r.top)*H/r.height));if(t==='line'){x=Math.round(x/G)*G;y=Math.max(scale?G:0,Math.round(y/G)*G);}return [x,y];}
+ cv.addEventListener('pointerdown',e=>{if(activePointer!==null||e.button>0)return;e.preventDefault();activePointer=e.pointerId;cv.setPointerCapture(e.pointerId);current={tool,color:host.querySelector('select').value,points:[coord(e,tool)]};render();});
+ cv.addEventListener('pointermove',e=>{if(e.pointerId!==activePointer||!current)return;let p=coord(e,tool);if(tool==='line')current.points=[current.points[0],p];else current.points.push(p);render();});
+ function finish(e){if(e.pointerId!==activePointer||!current)return;if(e.type==='pointerup'){let p=coord(e,tool);if(tool==='line')current.points=[current.points[0],p];else current.points.push(p);history().push(current);}current=null;activePointer=null;render();saveState();}
+ cv.addEventListener('pointerup',finish);cv.addEventListener('pointercancel',finish);cv.addEventListener('lostpointercapture',finish);
+ host.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;host.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('selected',x===b));});
+ host.querySelector('[data-action=undo]').onclick=()=>{history().pop();render();saveState();};
+ host.querySelector('[data-action=clear]').onclick=()=>{if(history().length&&confirm('Очистить чертёж?')){state.drawings[key]=[];render();saveState();}};
+ pads[key]={render,image:()=>cv.toDataURL('image/png')};render();
+}
+function showSection(target){if(!document.getElementById(target))target='remember';document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.target===target));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===target));state.active=target;saveState();}
+function downloadReport(){
+ saveState();const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const labels={r1:'Рисунок доли',r2:'Определение доли',c1:'Треть числа 21',c2:'Пятая часть 40',c3:'Шестая часть 42',d1:'Пятая часть отрезка 10 см',p1:'Остаток открыток',p2:'Остаток конфет'};
+ const rows=Object.keys(items).map(id=>`<tr><td>${labels[id]}</td><td>${escape(state.answers[id]||'—')}</td><td>${state.solved[id]?(state.attempts[id]===1?'Верно с первой попытки':'Верно после исправления'):(state.attempts[id]?'Пока неверно':'Не проверено')}</td><td>${state.attempts[id]||0}</td></tr>`).join('');
+ const drawings=[['main','Чертёж отрезка',''],['task1','Задача про открытки',state.solutions.sol1],['task2','Задача про конфеты',state.solutions.sol2]].map(([key,title,sol])=>`<h2>${title}</h2><p>${hasDrawing(key)?'Чертёж для проверки педагогом':'Чертёж не представлен или не содержит линий.'}</p><img style="max-width:100%;border:1px solid #ccc" src="${pads[key].image()}"><p style="white-space:pre-wrap">${escape(sol)}</p>`).join('');
+ const html=`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Секреты целого — отчёт</title><style>body{font:16px Arial;max-width:850px;margin:24px auto;padding:16px;color:#263b40}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd6d7;padding:8px;text-align:left}h2{font-size:20px}@media print{img{max-height:180px}h2{break-after:avoid}}</style><h1>Секреты целого — результаты</h1><p>Ученик: ${escape(state.studentName||'не указано')}</p><p>Числовые ответы и выбор: ${$('grandScore').textContent}. Чертежи и письменные решения проверяет педагог.</p><table><tr><th>Задание</th><th>Ответ</th><th>Результат</th><th>Попыток</th></tr>${rows}</table>${drawings}<p>Самооценка: ${escape(state.selfMark||'не указана')}</p></html>`;
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='sekrety_tselogo_otchet.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function restore(){ $('studentName').value=state.studentName;$('selfMark').value=state.selfMark;for(const id in items){$(id).value=state.answers[id]||'';$(id).disabled=!!state.solved[id];setFeedback('fb-'+id,state.solved[id]?(state.attempts[id]===1?'Верно с первой попытки!':'Верно после исправления!'):'',state.solved[id]?'ok':'');}for(const id of ['sol1','sol2'])$(id).value=state.solutions[id]||'';Object.values(pads).forEach(p=>p.render());showSection(state.active);}
+function resetAll(){if(!confirm('Удалить все результаты и чертежи и начать заново?'))return;state=blank();restore();}
+document.querySelectorAll('.draw-host').forEach(initPad);document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{showSection(b.dataset.target);window.scrollTo({top:0,behavior:'smooth'});});
+$('saveNameBtn').onclick=saveState;$('resetAllBtn').onclick=resetAll;
+document.querySelectorAll('input,select.answer,textarea').forEach(el=>el.addEventListener('input',saveState));
+restore();
+
+(()=>{
+ const full=document.getElementById('libraryFull'),copy=document.getElementById('libraryCopy'),status=document.getElementById('libraryStatus');
+ const publicUrl='https://merivcode.github.io/online-uroki/3_math_doli_rabochaya_tetrad.html';
+ full.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}else{status.textContent='Полноэкранный режим недоступен в этом браузере.';}}catch(e){status.textContent='Не удалось включить полноэкранный режим.';}});
+ document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';});
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(publicUrl);status.textContent='Ссылка скопирована.';}catch(e){window.prompt('Скопируй ссылку на материал:',publicUrl);}});
+})();
+</script></body></html>

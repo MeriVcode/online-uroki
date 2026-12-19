@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математический тренажер — 3 класс</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .game-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2980b9;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+        /* Деревья */
+        .tree-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 110px;
+        }
+        .node {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #e74c3c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            background-color: #fff;
+            color: #333;
+        }
+        .node.top {
+            margin-bottom: 10px;
+            background-color: #fdf2e9;
+        }
+        .branches {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+        }
+        .node input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 50%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1em;
+            background: transparent;
+            outline: none;
+        }
+        .node input:focus {
+            background-color: #e8f8f5;
+        }
+        /* Квадраты */
+        .squares-row {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .square-item {
+            text-align: center;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .square-item p {
+            margin: 0 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .square-item input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+        .square-item input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        /* Выражения */
+        .expression-item {
+            margin-bottom: 18px;
+            background: #f9fbfd;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .expression-text {
+            font-size: 1.05em;
+            margin-bottom: 8px;
+        }
+        .expression-builder {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .expression-builder input[type="number"] {
+            width: 65px;
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+        .expression-builder input[type="number"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .expression-builder select {
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 1em;
+            background: #fff;
+            cursor: pointer;
+        }
+        .expression-builder select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .answer-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .answer-row label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .answer-input {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+        .answer-input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: block;
+            margin: 20px auto 0;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .result {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .field-correct {
+            border-color: #27ae60 !important;
+            background-color: #e8f8f5 !important;
+        }
+        .field-incorrect {
+            border-color: #e74c3c !important;
+            background-color: #fdedec !important;
+        }
+        /* Блок разъяснений */
+        .explanation-box {
+            margin-top: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            background: #fff8e1;
+            border-left: 5px solid #f39c12;
+            display: none;
+            text-align: left;
+        }
+        .explanation-box h3 {
+            margin-top: 0;
+            color: #d35400;
+            font-size: 1.15em;
+        }
+        .explanation-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .explanation-box li {
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .explanation-box strong {
+            color: #c0392b;
+        }
+        .explanation-box .hint {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>Математический тренажер — 3 класс</h1>
+
+    <!-- Задание 1 -->
+    <div class="section-title">Задание 1. Представь каждое число в виде произведения двух одинаковых множителей</div>
+    <div class="squares-row">
+        <div class="square-item">
+            <p>16 = ? × ?</p>
+            <input type="number" id="sq16" placeholder="?">
+        </div>
+        <div class="square-item">
+            <p>25 = ? × ?</p>
+            <input type="number" id="sq25" placeholder="?">
+        </div>
+        <div class="square-item">
+            <p>36 = ? × ?</p>
+            <input type="number" id="sq36" placeholder="?">
+        </div>
+        <div class="square-item">
+            <p>49 = ? × ?</p>
+            <input type="number" id="sq49" placeholder="?">
+        </div>
+        <div class="square-item">
+            <p>64 = ? × ?</p>
+            <input type="number" id="sq64" placeholder="?">
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+    <!-- Задание 2 -->
+    <div class="section-title">Задание 2. Заполни пропущенные числа в деревьях (произведение нижних чисел равно верхнему)</div>
+    <div class="tree-row">
+        <div class="tree">
+            <div class="node top">54</div>
+            <div class="branches">
+                <div class="node">6</div>
+                <div class="node"><input type="number" id="t1" placeholder="?"></div>
+            </div>
+        </div>
+        <div class="tree">
+            <div class="node top">32</div>
+            <div class="branches">
+                <div class="node">4</div>
+                <div class="node"><input type="number" id="t2" placeholder="?"></div>
+            </div>
+        </div>
+        <div class="tree">
+            <div class="node top">72</div>
+            <div class="branches">
+                <div class="node"><input type="number" id="t3" placeholder="?"></div>
+                <div class="node">9</div>
+            </div>
+        </div>
+        <div class="tree">
+            <div class="node top">35</div>
+            <div class="branches">
+                <div class="node">5</div>
+                <div class="node"><input type="number" id="t4" placeholder="?"></div>
+            </div>
+        </div>
+        <div class="tree">
+            <div class="node top">49</div>
+            <div class="branches">
+                <div class="node"><input type="number" id="t5" placeholder="?"></div>
+                <div class="node">7</div>
+            </div>
+        </div>
+        <div class="tree">
+            <div class="node top">48</div>
+            <div class="branches">
+                <div class="node">6</div>
+                <div class="node"><input type="number" id="t6" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+    <!-- Задание 3 -->
+    <div class="section-title">Задание 3. Составь выражение (расставь числа и знаки действий) и найди его значение</div>
+
+    <!-- а) (7 * 9) - 59 -->
+    <div class="expression-item">
+        <div class="expression-text">а) Из произведения чисел 7 и 9 вычесть 59:</div>
+        <div class="expression-builder">
+            <span>(</span>
+            <input type="number" id="a1" placeholder="?">
+            <select id="aOp1">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="a2" placeholder="?">
+            <span>)</span>
+            <select id="aOp2">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="a3" placeholder="?">
+        </div>
+        <div class="answer-row">
+            <label>Ответ:</label>
+            <input type="number" class="answer-input" id="exA" placeholder="?">
+        </div>
+    </div>
+
+    <!-- б) 47 - (8 * 4) -->
+    <div class="expression-item">
+        <div class="expression-text">б) Из 47 вычесть произведение чисел 8 и 4:</div>
+        <div class="expression-builder">
+            <input type="number" id="b1" placeholder="?">
+            <select id="bOp1">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <span>(</span>
+            <input type="number" id="b2" placeholder="?">
+            <select id="bOp2">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="b3" placeholder="?">
+            <span>)</span>
+        </div>
+        <div class="answer-row">
+            <label>Ответ:</label>
+            <input type="number" class="answer-input" id="exB" placeholder="?">
+        </div>
+    </div>
+
+    <!-- в) (81 / 9) + (7 * 6) -->
+    <div class="expression-item">
+        <div class="expression-text">в) К частному чисел 81 и 9 прибавить произведение чисел 7 и 6:</div>
+        <div class="expression-builder">
+            <span>(</span>
+            <input type="number" id="v1" placeholder="?">
+            <select id="vOp1">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="v2" placeholder="?">
+            <span>)</span>
+            <select id="vOp2">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <span>(</span>
+            <input type="number" id="v3" placeholder="?">
+            <select id="vOp3">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="v4" placeholder="?">
+            <span>)</span>
+        </div>
+        <div class="answer-row">
+            <label>Ответ:</label>
+            <input type="number" class="answer-input" id="exV" placeholder="?">
+        </div>
+    </div>
+
+    <!-- г) (6 * 8) - (54 / 6) -->
+    <div class="expression-item">
+        <div class="expression-text">г) Из произведения чисел 6 и 8 вычесть частное чисел 54 и 6:</div>
+        <div class="expression-builder">
+            <span>(</span>
+            <input type="number" id="g1" placeholder="?">
+            <select id="gOp1">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="g2" placeholder="?">
+            <span>)</span>
+            <select id="gOp2">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <span>(</span>
+            <input type="number" id="g3" placeholder="?">
+            <select id="gOp3">
+                <option value="">—</option>
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="g4" placeholder="?">
+            <span>)</span>
+        </div>
+        <div class="answer-row">
+            <label>Ответ:</label>
+            <input type="number" class="answer-input" id="exG" placeholder="?">
+        </div>
+    </div>
+
+    <button onclick="checkAnswers()">Проверить ответы</button>
+    <div class="result" id="result"></div>
+
+    <!-- Блок разъяснений -->
+    <div class="explanation-box" id="explanationBox">
+        <h3>🔍 Разбор ошибок:</h3>
+        <ul id="explanationList"></ul>
+    </div>
+</div>
+
+<script>
+    function mark(el, isCorrect) {
+        el.classList.remove('field-correct', 'field-incorrect');
+        el.classList.add(isCorrect ? 'field-correct' : 'field-incorrect');
+    }
+
+    function opName(op) {
+        switch(op) {
+            case '+': return 'сложение (+)';
+            case '-': return 'вычитание (−)';
+            case '*': return 'умножение (×)';
+            case '/': return 'деление (÷)';
+            default: return 'не выбрано';
+        }
+    }
+
+    function checkAnswers() {
+        let correctCount = 0;
+        const explanations = [];
+        const totalFields = 5 + 6 + (3+2+1) + (3+2+1) + (4+3+1) + (4+3+1); // 39
+
+        // 1. Квадраты
+        const sqAnswers = {
+            sq16: { val: 4, hint: '16 = 4 × 4 (проверь: 4 · 4 = 16)' },
+            sq25: { val: 5, hint: '25 = 5 × 5 (проверь: 5 · 5 = 25)' },
+            sq36: { val: 6, hint: '36 = 6 × 6 (проверь: 6 · 6 = 36)' },
+            sq49: { val: 7, hint: '49 = 7 × 7 (проверь: 7 · 7 = 49)' },
+            sq64: { val: 8, hint: '64 = 8 × 8 (проверь: 8 · 8 = 64)' }
+        };
+        for (let id in sqAnswers) {
+            const input = document.getElementById(id);
+            const userVal = input.value;
+            const ok = parseInt(userVal) === sqAnswers[id].val;
+            mark(input, ok);
+            if (ok) correctCount++;
+            else {
+                explanations.push(
+                    `Задание 1 (<strong>${id.replace('sq','')}</strong>): ты ввёл «${userVal || 'пусто'}», а нужно <strong>${sqAnswers[id].val}</strong>. <span class="hint">${sqAnswers[id].hint}</span>`
+                );
+            }
+        }
+
+        // 2. Деревья
+        const treeAnswers = {
+            t1: { val: 9, hint: '54 : 6 = 9 (проверь: 6 · 9 = 54)' },
+            t2: { val: 8, hint: '32 : 4 = 8 (проверь: 4 · 8 = 32)' },
+            t3: { val: 8, hint: '72 : 9 = 8 (проверь: 8 · 9 = 72)' },
+            t4: { val: 7, hint: '35 : 5 = 7 (проверь: 5 · 7 = 35)' },
+            t5: { val: 7, hint: '49 : 7 = 7 (проверь: 7 · 7 = 49)' },
+            t6: { val: 8, hint: '48 : 6 = 8 (проверь: 6 · 8 = 48)' }
+        };
+        for (let id in treeAnswers) {
+            const input = document.getElementById(id);
+            const userVal = input.value;
+            const ok = parseInt(userVal) === treeAnswers[id].val;
+            mark(input, ok);
+            if (ok) correctCount++;
+            else {
+                explanations.push(
+                    `Задание 2 (дерево ${id.replace('t','')}): ты ввёл «${userVal || 'пусто'}», а нужно <strong>${treeAnswers[id].val}</strong>. <span class="hint">${treeAnswers[id].hint}</span>`
+                );
+            }
+        }
+
+        // 3. Выражения
+        const expressions = [
+            {
+                name: 'а) Из произведения 7 и 9 вычесть 59',
+                fields: [
+                    ['a1', 7, 'Первое число произведения — 7'],
+                    ['aOp1', '*', '«Произведение» означает умножение (×)'],
+                    ['a2', 9, 'Второе число произведения — 9'],
+                    ['aOp2', '-', '«Вычесть» означает знак минус (−)'],
+                    ['a3', 59, 'Вычитаемое число — 59'],
+                    ['exA', 4, 'Считаем: (7 × 9) − 59 = 63 − 59 = 4']
+                ]
+            },
+            {
+                name: 'б) Из 47 вычесть произведение 8 и 4',
+                fields: [
+                    ['b1', 47, 'Уменьшаемое число — 47'],
+                    ['bOp1', '-', '«Вычесть» означает знак минус (−)'],
+                    ['b2', 8, 'Первое число произведения — 8'],
+                    ['bOp2', '*', '«Произведение» означает умножение (×)'],
+                    ['b3', 4, 'Второе число произведения — 4'],
+                    ['exB', 15, 'Считаем: 47 − (8 × 4) = 47 − 32 = 15']
+                ]
+            },
+            {
+                name: 'в) К частному 81 и 9 прибавить произведение 7 и 6',
+                fields: [
+                    ['v1', 81, 'Делимое — 81'],
+                    ['vOp1', '/', '«Частное» означает деление (÷)'],
+                    ['v2', 9, 'Делитель — 9'],
+                    ['vOp2', '+', '«Прибавить» означает знак плюс (+)'],
+                    ['v3', 7, 'Первое число произведения — 7'],
+                    ['vOp3', '*', '«Произведение» означает умножение (×)'],
+                    ['v4', 6, 'Второе число произведения — 6'],
+                    ['exV', 51, 'Считаем: (81 ÷ 9) + (7 × 6) = 9 + 42 = 51']
+                ]
+            },
+            {
+                name: 'г) Из произведения 6 и 8 вычесть частное 54 и 6',
+                fields: [
+                    ['g1', 6, 'Первое число произведения — 6'],
+                    ['gOp1', '*', '«Произведение» означает умножение (×)'],
+                    ['g2', 8, 'Второе число произведения — 8'],
+                    ['gOp2', '-', '«Вычесть» означает знак минус (−)'],
+                    ['g3', 54, 'Делимое — 54'],
+                    ['gOp3', '/', '«Частное» означает деление (÷)'],
+                    ['g4', 6, 'Делитель — 6'],
+                    ['exG', 39, 'Считаем: (6 × 8) − (54 ÷ 6) = 48 − 9 = 39']
+                ]
+            }
+        ];
+
+        expressions.forEach(expr => {
+            expr.fields.forEach(([id, expected, hint]) => {
+                const el = document.getElementById(id);
+                let ok;
+                let userVal = el.value;
+                if (typeof expected === 'number') {
+                    ok = parseInt(userVal) === expected;
+                } else {
+                    ok = userVal === expected;
+                    userVal = userVal ? opName(userVal) : 'не выбрано';
+                }
+                mark(el, ok);
+                if (ok) correctCount++;
+                else {
+                    let displayExpected = (typeof expected === 'number') ? expected : opName(expected);
+                    explanations.push(
+                        `Задание 3 (${expr.name}): поле «${id}» — ты указал «${userVal}», а нужно <strong>${displayExpected}</strong>. <span class="hint">${hint}</span>`
+                    );
+                }
+            });
+        });
+
+        const resultDiv = document.getElementById('result');
+        const expBox = document.getElementById('explanationBox');
+        const expList = document.getElementById('explanationList');
+        expList.innerHTML = '';
+
+        if (correctCount === totalFields) {
+            resultDiv.innerHTML = `🎉 Поздравляем! Все ${totalFields} ответов верны!`;
+            resultDiv.className = 'result correct';
+            expBox.style.display = 'none';
+        } else {
+            resultDiv.innerHTML = `Правильно: ${correctCount} из ${totalFields}. Красным выделены ошибки.`;
+            resultDiv.className = 'result incorrect';
+            expBox.style.display = 'block';
+            explanations.forEach(text => {
+                const li = document.createElement('li');
+                li.innerHTML = text;
+                expList.appendChild(li);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
